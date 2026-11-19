@@ -1,0 +1,334 @@
+{
+  "audit_version": "1.0.0",
+  "created_local": "2026-10-18T18:04:43.464618+07:00",
+  "status": "FAIL",
+  "check_counts": {
+    "PASS": 21,
+    "WARN": 13,
+    "FAIL": 1,
+    "INFO": 4,
+    "SKIP": 0
+  },
+  "stats": {
+    "engineered_rows": 8540,
+    "engineered_columns": 72,
+    "engineered_date_cell_types": {
+      "Timestamp": 8540
+    },
+    "distinct_transaction_dates": 2002,
+    "min_date": "2018-01-08T00:00:00",
+    "max_date": "2025-12-29T00:00:00",
+    "observed_gap_days_gt_1": 442,
+    "calendar_days_in_span": 2913,
+    "exact_duplicate_rows": 0,
+    "business_key_duplicate_rows": 0,
+    "account_nodes": 32,
+    "observed_directed_pairs": 78,
+    "median_unique_directed_pairs_per_observed_day": 2.0,
+    "observed_days_with_fewer_than_three_pairs": 1361,
+    "one_transaction_days": 838,
+    "max_transactions_in_a_day": 77,
+    "average_transactions_per_observed_day": 4.266,
+    "daily_nonconstant_feature_days": {},
+    "merged_rows": 8585,
+    "merged_columns": 13,
+    "source_rows_missing_from_engineered": 45,
+    "engineered_rows_absent_from_source": 0,
+    "matched_entry_id_count": 8540,
+    "entry_id_document_date_mismatch": 681,
+    "entry_id_document_year_mismatch": 327
+  },
+  "input_manifest": {
+    "engineered": {
+      "filename": "engineered_data.xlsx",
+      "bytes": 2460639,
+      "sha256": "d6135c29004329725a52b5d691c354b45c9eef6bbfe4b5598939bb1f46ed00cc"
+    },
+    "merged": {
+      "filename": "merged_dataset.xlsx",
+      "bytes": 926388,
+      "sha256": "d29d03d374eb7e9f7d859e4250311db5a8b24c80fa34ce4fd0c2cd1fbdf1c565"
+    }
+  },
+  "runtime": {
+    "python": "3.10.11",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "checks": [
+    {
+      "id": "SHAPE",
+      "status": "INFO",
+      "category": "schema",
+      "count": null,
+      "message": "Engineered dataset has 8,540 rows and 72 columns."
+    },
+    {
+      "id": "COLUMN_COUNT",
+      "status": "WARN",
+      "category": "schema",
+      "count": null,
+      "message": "72 columns; research outline lists 73 (revenue_diff_log_1 absent). Verify intended schema."
+    },
+    {
+      "id": "DUPLICATED_COLUMN_NAMES",
+      "status": "PASS",
+      "category": "schema",
+      "count": 0,
+      "message": "Duplicated column names: 0"
+    },
+    {
+      "id": "CRITICAL_COLUMNS",
+      "status": "PASS",
+      "category": "schema",
+      "count": 0,
+      "message": "All required core columns present."
+    },
+    {
+      "id": "ENGINEERED_DATE_PARSE",
+      "status": "PASS",
+      "category": "temporal",
+      "count": 0,
+      "message": "Unparseable document_date rows: 0"
+    },
+    {
+      "id": "TIME_COVERAGE",
+      "status": "INFO",
+      "category": "temporal",
+      "count": null,
+      "message": "Observed 2,002 distinct days; range 2018-01-08 to 2025-12-29. Day gaps are not automatically errors."
+    },
+    {
+      "id": "FINANCIAL_NUMERIC_TYPES",
+      "status": "PASS",
+      "category": "financial",
+      "count": null,
+      "message": "Core financial amounts are numeric."
+    },
+    {
+      "id": "CORE_VALUES_PRESENT",
+      "status": "PASS",
+      "category": "financial",
+      "count": null,
+      "message": "Missing amount rows: 0; missing daily_net_revenue rows: 0"
+    },
+    {
+      "id": "DUPLICATE_RECORDS",
+      "status": "PASS",
+      "category": "data_quality",
+      "count": null,
+      "message": "Exact duplicate rows: 0; transaction-key duplicate rows: 0. Review rather than delete automatically."
+    },
+    {
+      "id": "ENTRY_ID_UNIQUE",
+      "status": "PASS",
+      "category": "data_quality",
+      "count": 0,
+      "message": "Duplicate entry_id: 0"
+    },
+    {
+      "id": "ACCOUNT_GRAPH",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "32 account codes; 78 directed debit-credit pairs; 0 rows missing account."
+    },
+    {
+      "id": "GRAPH_SPARSITY",
+      "status": "INFO",
+      "category": "graph",
+      "count": null,
+      "message": "Single-transaction dates: 838. Graph nodes/edges aggregated across 8 years do NOT guarantee enough daily edges."
+    },
+    {
+      "id": "DAY_LEVEL_FEATURE_CONSISTENCY",
+      "status": "PASS",
+      "category": "feature",
+      "count": null,
+      "message": "All 43 expected day-level columns are constant within each observed date."
+    },
+    {
+      "id": "INTERNAL_AGG_daily_net_revenue",
+      "status": "WARN",
+      "category": "financial",
+      "count": 1,
+      "message": "daily_net_revenue: 1 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal."
+    },
+    {
+      "id": "INTERNAL_AGG_daily_total_amount",
+      "status": "WARN",
+      "category": "financial",
+      "count": 1,
+      "message": "daily_total_amount: 1 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal."
+    },
+    {
+      "id": "INTERNAL_AGG_num_transactions_per_day",
+      "status": "WARN",
+      "category": "financial",
+      "count": 1,
+      "message": "num_transactions_per_day: 1 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal."
+    },
+    {
+      "id": "INTERNAL_AGG_num_customers_per_day",
+      "status": "PASS",
+      "category": "financial",
+      "count": 0,
+      "message": "num_customers_per_day: 0 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal."
+    },
+    {
+      "id": "INTERNAL_GRAPH_revenue_account_flow",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "revenue_account_flow: 0 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation."
+    },
+    {
+      "id": "INTERNAL_GRAPH_cost_account_flow",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "cost_account_flow: 0 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation."
+    },
+    {
+      "id": "INTERNAL_GRAPH_asset_account_flow",
+      "status": "WARN",
+      "category": "graph",
+      "count": null,
+      "message": "asset_account_flow: 1 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation."
+    },
+    {
+      "id": "INTERNAL_GRAPH_liability_account_flow",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "liability_account_flow: 0 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation."
+    },
+    {
+      "id": "INTERNAL_GRAPH_num_unique_debit_accounts",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "num_unique_debit_accounts: 0 date-level differences after deduplication."
+    },
+    {
+      "id": "INTERNAL_GRAPH_num_unique_credit_accounts",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "num_unique_credit_accounts: 0 date-level differences after deduplication."
+    },
+    {
+      "id": "INTERNAL_GRAPH_debit_credit_pair_count",
+      "status": "PASS",
+      "category": "graph",
+      "count": null,
+      "message": "Distinct debit-credit pairs differ on 0 dates after deduplication."
+    },
+    {
+      "id": "FUTURE_7_HORIZON",
+      "status": "WARN",
+      "category": "leakage",
+      "count": null,
+      "message": "Last 7 observed dates with a non-null 7-day-ahead label: 7. Require seven future dates to avoid partial-horizon targets."
+    },
+    {
+      "id": "FEATURE_RECALC_SUMMARY",
+      "status": "PASS",
+      "category": "feature",
+      "count": null,
+      "message": "46 feature rules audited; 0 features differ from reconstructed definitions. Detailed counts in feature_consistency.csv"
+    },
+    {
+      "id": "OBSERVED_DAY_VS_CALENDAR_DAY",
+      "status": "WARN",
+      "category": "temporal",
+      "count": null,
+      "message": "Original lag_7, rolling_7 and future_7 features count observed transaction dates, NOT seven consecutive calendar days; no-transaction days are absent. Choose and document an observation-frequency policy before model training."
+    },
+    {
+      "id": "MATCHED_RATIO_DEFINITION",
+      "status": "WARN",
+      "category": "feature",
+      "count": null,
+      "message": "1 distinct sales_matched_ratio values; daily ratios differ on 2002 dates. Original notebook calculates a GLOBAL ratio."
+    },
+    {
+      "id": "REVENUE_PER_TRANSACTION_DEFINITION",
+      "status": "WARN",
+      "category": "feature",
+      "count": null,
+      "message": "Original notebook uses row net_revenue / daily transaction count; this is not daily_net_revenue / daily transaction count. Review intended definition."
+    },
+    {
+      "id": "LEAKAGE_RISK",
+      "status": "WARN",
+      "category": "leakage",
+      "count": null,
+      "message": "Day-ahead forecast must exclude same-day transaction aggregates, raw net_revenue, revenue_diff, and future_revenue_volatility_7 from inputs. See feature_timing_audit.csv."
+    },
+    {
+      "id": "PUBLICATION_PRIVACY",
+      "status": "WARN",
+      "category": "privacy",
+      "count": null,
+      "message": "Potentially identifying fields present (5 columns). Company approval and disclosure-risk review required before public release."
+    },
+    {
+      "id": "SOURCE_DATE_FORMAT",
+      "status": "WARN",
+      "category": "reconciliation",
+      "count": null,
+      "message": "Source contains 481 date cells stored as text and 0 unparseable dates. DD/MM/YYYY explicitly parsed as day-first; confirm against original ledger."
+    },
+    {
+      "id": "SOURCE_ROW_RECONCILIATION",
+      "status": "WARN",
+      "category": "reconciliation",
+      "count": null,
+      "message": "Rows in source but not engineered: 45; in engineered but not source: 0. Missing rows may be due to deduplication or future-target filtering; check reasons."
+    },
+    {
+      "id": "SOURCE_DATE_BY_ENTRY_ID",
+      "status": "FAIL",
+      "category": "reconciliation",
+      "count": null,
+      "message": "Different document_date for same entry_id: 681 / 8,540 records. Check Excel date formats and whether engineered file was built from exactly this source."
+    },
+    {
+      "id": "SOURCE_AMOUNT",
+      "status": "PASS",
+      "category": "reconciliation",
+      "count": null,
+      "message": "amount differs for 0 matched transaction IDs."
+    },
+    {
+      "id": "SOURCE_NET_REVENUE",
+      "status": "PASS",
+      "category": "reconciliation",
+      "count": null,
+      "message": "net_revenue differs for 0 matched transaction IDs."
+    },
+    {
+      "id": "SOURCE_DEBIT_ACCOUNT",
+      "status": "PASS",
+      "category": "reconciliation",
+      "count": null,
+      "message": "debit_account differs for 0 matched transaction IDs."
+    },
+    {
+      "id": "SOURCE_CREDIT_ACCOUNT",
+      "status": "PASS",
+      "category": "reconciliation",
+      "count": null,
+      "message": "credit_account differs for 0 matched transaction IDs."
+    },
+    {
+      "id": "EFFECTIVE_DAILY_SAMPLE",
+      "status": "INFO",
+      "category": "modeling",
+      "count": null,
+      "message": "8,540 transactions represent 2,002 day-level samples for daily forecasting. Train/validation/test split MUST use unique dates; no day may cross boundaries."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+﻿feature,status,compared_days,mismatch_days,rule
+revenue_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+revenue_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+num_transactions_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+num_transactions_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+num_customers_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+num_customers_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+num_unique_debit_accounts_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+num_unique_debit_accounts_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+num_unique_credit_accounts_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+num_unique_credit_accounts_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+debit_credit_pair_count_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+debit_credit_pair_count_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+revenue_account_flow_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+revenue_account_flow_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+cost_account_flow_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+cost_account_flow_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+asset_account_flow_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+asset_account_flow_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+liability_account_flow_lag_1,PASS,2002,0,shift(1) over observed transaction dates; missing filled with zero
+liability_account_flow_lag_7,PASS,2002,0,shift(7) over observed transaction dates; missing filled with zero
+revenue_rolling_7,PASS,2002,0,"Previous 7 observed dates, excluding current date; min_periods=2"
+amount_rolling_7,PASS,2002,0,"Previous 7 observed dates, excluding current date; min_periods=2"
+revenue_volatility_7,PASS,2002,0,"Past 7 observed dates, sample std (ddof=1), excluding current date"
+amount_volatility_7,PASS,2002,0,"Past 7 observed dates, sample std (ddof=1), excluding current date"
+revenue_diff,PASS,2002,0,Current-day target minus previous observed-day target: LEAKAGE for day-ahead forecast
+future_revenue_volatility_7,PASS,1995,0,Target only: sample std over next up-to-7 OBSERVED days; last 7 dates excluded from reproducibility check
+revenue_lag_1_log,PASS,2001,0,log1p(source); initial pre-fill NaN period excluded
+revenue_lag_7_log,PASS,1995,0,log1p(source); initial pre-fill NaN period excluded
+revenue_rolling_7_log,PASS,2000,0,log1p(source); initial pre-fill NaN period excluded
+revenue_volatility_7_log,PASS,2002,0,log1p(source); initial pre-fill NaN period excluded
+amount_rolling_7_log,PASS,2000,0,log1p(source); initial pre-fill NaN period excluded
+amount_volatility_7_log,PASS,2002,0,log1p(source); initial pre-fill NaN period excluded
+year,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+month,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+quarter,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+day_of_week,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+is_weekend,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+is_month_start,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+is_month_end,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+is_quarter_end,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+month_sin,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+month_cos,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+dow_sin,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+dow_cos,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+is_covid_period,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb
+is_post_covid_period,PASS,2002,0,Calendar rule used in Feature_Engineering.ipynb

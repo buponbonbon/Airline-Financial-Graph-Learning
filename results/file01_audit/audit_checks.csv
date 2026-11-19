@@ -1,0 +1,40 @@
+﻿id,status,category,count,message
+SHAPE,INFO,schema,,"Engineered dataset has 8,540 rows and 72 columns."
+COLUMN_COUNT,WARN,schema,,72 columns; research outline lists 73 (revenue_diff_log_1 absent). Verify intended schema.
+DUPLICATED_COLUMN_NAMES,PASS,schema,0.0,Duplicated column names: 0
+CRITICAL_COLUMNS,PASS,schema,0.0,All required core columns present.
+ENGINEERED_DATE_PARSE,PASS,temporal,0.0,Unparseable document_date rows: 0
+TIME_COVERAGE,INFO,temporal,,"Observed 2,002 distinct days; range 2018-01-08 to 2025-12-29. Day gaps are not automatically errors."
+FINANCIAL_NUMERIC_TYPES,PASS,financial,,Core financial amounts are numeric.
+CORE_VALUES_PRESENT,PASS,financial,,Missing amount rows: 0; missing daily_net_revenue rows: 0
+DUPLICATE_RECORDS,PASS,data_quality,,Exact duplicate rows: 0; transaction-key duplicate rows: 0. Review rather than delete automatically.
+ENTRY_ID_UNIQUE,PASS,data_quality,0.0,Duplicate entry_id: 0
+ACCOUNT_GRAPH,PASS,graph,,32 account codes; 78 directed debit-credit pairs; 0 rows missing account.
+GRAPH_SPARSITY,INFO,graph,,Single-transaction dates: 838. Graph nodes/edges aggregated across 8 years do NOT guarantee enough daily edges.
+DAY_LEVEL_FEATURE_CONSISTENCY,PASS,feature,,All 43 expected day-level columns are constant within each observed date.
+INTERNAL_AGG_daily_net_revenue,WARN,financial,1.0,daily_net_revenue: 1 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal.
+INTERNAL_AGG_daily_total_amount,WARN,financial,1.0,daily_total_amount: 1 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal.
+INTERNAL_AGG_num_transactions_per_day,WARN,financial,1.0,num_transactions_per_day: 1 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal.
+INTERNAL_AGG_num_customers_per_day,PASS,financial,0.0,num_customers_per_day: 0 of 2002 dates differ from reaggregation of remaining transaction rows. Features may have been created before duplicate removal.
+INTERNAL_GRAPH_revenue_account_flow,PASS,graph,,revenue_account_flow: 0 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation.
+INTERNAL_GRAPH_cost_account_flow,PASS,graph,,cost_account_flow: 0 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation.
+INTERNAL_GRAPH_asset_account_flow,WARN,graph,,asset_account_flow: 1 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation.
+INTERNAL_GRAPH_liability_account_flow,PASS,graph,,liability_account_flow: 0 dates differ from accounting-code reaggregation. Account groups reproduce the existing notebook; taxonomy still needs business validation.
+INTERNAL_GRAPH_num_unique_debit_accounts,PASS,graph,,num_unique_debit_accounts: 0 date-level differences after deduplication.
+INTERNAL_GRAPH_num_unique_credit_accounts,PASS,graph,,num_unique_credit_accounts: 0 date-level differences after deduplication.
+INTERNAL_GRAPH_debit_credit_pair_count,PASS,graph,,Distinct debit-credit pairs differ on 0 dates after deduplication.
+FUTURE_7_HORIZON,WARN,leakage,,Last 7 observed dates with a non-null 7-day-ahead label: 7. Require seven future dates to avoid partial-horizon targets.
+FEATURE_RECALC_SUMMARY,PASS,feature,,46 feature rules audited; 0 features differ from reconstructed definitions. Detailed counts in feature_consistency.csv
+OBSERVED_DAY_VS_CALENDAR_DAY,WARN,temporal,,"Original lag_7, rolling_7 and future_7 features count observed transaction dates, NOT seven consecutive calendar days; no-transaction days are absent. Choose and document an observation-frequency policy before model training."
+MATCHED_RATIO_DEFINITION,WARN,feature,,1 distinct sales_matched_ratio values; daily ratios differ on 2002 dates. Original notebook calculates a GLOBAL ratio.
+REVENUE_PER_TRANSACTION_DEFINITION,WARN,feature,,Original notebook uses row net_revenue / daily transaction count; this is not daily_net_revenue / daily transaction count. Review intended definition.
+LEAKAGE_RISK,WARN,leakage,,"Day-ahead forecast must exclude same-day transaction aggregates, raw net_revenue, revenue_diff, and future_revenue_volatility_7 from inputs. See feature_timing_audit.csv."
+PUBLICATION_PRIVACY,WARN,privacy,,Potentially identifying fields present (5 columns). Company approval and disclosure-risk review required before public release.
+SOURCE_DATE_FORMAT,WARN,reconciliation,,Source contains 481 date cells stored as text and 0 unparseable dates. DD/MM/YYYY explicitly parsed as day-first; confirm against original ledger.
+SOURCE_ROW_RECONCILIATION,WARN,reconciliation,,Rows in source but not engineered: 45; in engineered but not source: 0. Missing rows may be due to deduplication or future-target filtering; check reasons.
+SOURCE_DATE_BY_ENTRY_ID,FAIL,reconciliation,,"Different document_date for same entry_id: 681 / 8,540 records. Check Excel date formats and whether engineered file was built from exactly this source."
+SOURCE_AMOUNT,PASS,reconciliation,,amount differs for 0 matched transaction IDs.
+SOURCE_NET_REVENUE,PASS,reconciliation,,net_revenue differs for 0 matched transaction IDs.
+SOURCE_DEBIT_ACCOUNT,PASS,reconciliation,,debit_account differs for 0 matched transaction IDs.
+SOURCE_CREDIT_ACCOUNT,PASS,reconciliation,,credit_account differs for 0 matched transaction IDs.
+EFFECTIVE_DAILY_SAMPLE,INFO,modeling,,"8,540 transactions represent 2,002 day-level samples for daily forecasting. Train/validation/test split MUST use unique dates; no day may cross boundaries."
