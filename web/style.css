@@ -1,0 +1,261 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #162a29;
+  background: #f0f5f3;
+  --ink: #102c27;
+  --mint: #ddf2e7;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #102c27;
+  color: white;
+  padding: 20px max(5vw, 20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font-weight: 750;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  background: #a8ecc9;
+  color: #102c27;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  margin-right: 7px;
+}
+.tag {
+  font-size: 0.875rem;
+  border: 1px solid #6d9387;
+  border-radius: 30px;
+  padding: 5px 10px;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px 20px 48px;
+}
+.hero {
+  background: #daf0e5;
+  padding: clamp(20px, 4vw, 42px);
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.eyebrow {
+  letter-spacing: 0.13em;
+  font-weight: 750;
+  font-size: 0.875rem;
+  color: #235f4e;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.15rem);
+  line-height: 1.05;
+  margin: 0.15em 0;
+}
+p {
+  line-height: 1.5;
+}
+form,
+.work aside,
+.work article,
+#summary {
+  background: white;
+  border: 1px solid #cfdfd9;
+  border-radius: 16px;
+  padding: 22px;
+}
+form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+input,
+select,
+button {
+  font: inherit;
+  border: 1px solid #a9c1b8;
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 0;
+  color: var(--ink);
+  background: #fff;
+}
+button {
+  background: #145842;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 17px;
+}
+button.secondary {
+  background: white;
+  color: #145842;
+}
+.check {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) 3fr;
+  gap: 16px;
+}
+.work ol {
+  padding-left: 23px;
+  line-height: 1.8;
+}
+.active {
+  font-weight: 800;
+  color: #146149;
+}
+.receipt {
+  background: #f0f7f3;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+h2 {
+  margin-top: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.stats div {
+  background: var(--mint);
+  padding: 12px;
+  border-radius: 8px;
+}
+.stats strong {
+  display: block;
+  font-size: 1.35rem;
+}
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #34584e;
+  font-size: 0.875rem;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid #3e9f84;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .check {
+    grid-column: span 2;
+  }
+  .work {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.pause {
+  background: white;
+  border: 1px solid #cfdfd9;
+  border-radius: 16px;
+  padding: 22px;
+}
+.comparison {
+  overflow: auto;
+}
+.comparison table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.comparison th,
+.comparison td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #cfdfd9;
+}
+.comparison th {
+  background: #f0f7f3;
+}
+
+#csv-fallback {
+  margin-top: 18px;
+}
+#csv-text {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #9bb8ae;
+  border-radius: 8px;
+  font:
+    0.875rem ui-monospace,
+    monospace;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.goal {
+  color: #23493e;
+}
+.proposal {
+  padding: 14px 16px;
+  border-left: 3px solid #36866a;
+  background: #eff8f3;
+  border-radius: 8px;
+}
+.proposal > strong {
+  display: block;
+  font-size: 1.3rem;
+  margin-top: 4px;
+}
+.proposal p,
+.receipt p {
+  margin: 0.55em 0;
+}
+.proposal summary {
+  cursor: pointer;
+  color: #205b49;
+  font-size: 0.9rem;
+}
+.review-actions {
+  margin: 12px 0 18px;
+}
+.change-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid #cfdfd9;
+}
+.change-period label {
+  width: 100%;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

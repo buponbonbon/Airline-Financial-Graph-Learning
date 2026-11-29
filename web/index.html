@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Demo chọn giao dịch để kiểm chứng kỳ tạo hóa đơn">
+  <title>Đối soát cuối kỳ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="fixtures.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">▤</span> Đối soát cuối kỳ</div>
+    <span class="tag" id="source-tag">Dữ liệu mô phỏng</span>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Kiểm chứng kỳ giao dịch</h1>
+      <p>Chọn tháng tạo hóa đơn dựa trên các ứng viên quan sát được. Mỗi hàng đợi chọn ca kiểm theo một cách khác nhau với cùng số lượt và cùng dự đoán kỳ.</p>
+    </section>
+    <form id="setup">
+      <label>Mã người kiểm
+        <input id="participant" maxlength="40" placeholder="VD: DEMO" autocomplete="off" required>
+      </label>
+      <label>Chế độ
+        <select id="mode">
+          <option value="single">Thử một phiên</option>
+          <option value="pilot">Thử ba phiên</option>
+        </select>
+      </label>
+      <label class="single-control">Bộ tình huống
+        <select id="dataset"><option>A</option><option>B</option><option>C</option></select>
+      </label>
+      <label class="single-control">Hàng đợi
+        <select id="policy">
+          <option value="auto">Phân bổ theo mã người kiểm</option>
+          <option value="ai" id="ai-option">Điểm AI mô phỏng</option>
+          <option value="confidence">Độ tin cậy thấp</option>
+          <option value="money">Rủi ro tiền</option>
+        </select>
+      </label>
+      <label>Số lượt kiểm
+        <input id="budget" type="number" value="6" min="1" max="12" required>
+      </label>
+      <label class="check single-control"><input id="blind" type="checkbox" checked>Ẩn nhãn phương pháp khi kiểm</label>
+      <button>Bắt đầu phiên</button>
+    </form>
+    <section id="workspace" hidden class="work">
+      <aside><h2>Hàng đợi kiểm</h2><p id="progress"></p><ol id="queue"></ol></aside>
+      <article id="case"></article>
+    </section>
+    <section id="between" hidden class="pause">
+      <h2>Đã ghi phiên <span id="completed"></span></h2>
+      <p>Kết quả sẽ hiển thị sau khi hoàn tất cả ba phiên.</p>
+      <button id="resume">Bắt đầu phiên tiếp theo</button>
+    </section>
+    <section id="summary" hidden>
+      <div id="results"></div>
+      <div class="actions">
+        <button id="export">Tải nhật ký CSV</button>
+        <button id="copy" class="secondary" type="button">Sao chép CSV</button>
+        <button id="again" class="secondary">Phiên mới</button>
+      </div>
+      <div id="csv-fallback" hidden>
+        <label for="csv-text">Nội dung CSV</label>
+        <p>Nếu trình duyệt chặn tải hoặc sao chép tự động, hãy sao chép nội dung trong ô này.</p>
+        <textarea id="csv-text" rows="7" readonly spellcheck="false"></textarea>
+      </div>
+    </section>
+    <div id="notice" role="status"></div>
+  </main>
+  <footer>
+    <span id="source-note">Giao dịch và điểm số trong bản thử được mô phỏng.</span>
+    Nhật ký lưu trên trình duyệt.
+    <a id="bpi-link" href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1" hidden>Nguồn BPI Challenge 2019</a>
+  </footer>
+</body>
+</html>
