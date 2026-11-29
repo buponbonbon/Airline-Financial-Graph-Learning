@@ -208,3 +208,6 @@ processed/
 # Temporary files
 *.log
 *.tmp
+
+# Local benchmark downloads and generated outputs
+/artifacts/
