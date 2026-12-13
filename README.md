@@ -2,6 +2,10 @@
 
 This repository contains the original airline transaction preprocessing and integrity audit, and a separate reproducibility package for an invoice-period review experiment. The review experiment uses the anonymized BPI Challenge 2019 procurement event log.
 
+## Review workloads and forecast retention
+
+The [Annals reproducibility directory](annals/) contains the code for Propositions 1–7, the algorithm implementations and synthetic checks. Start with the [two-price algorithm](annals/benchmark/retention/frontier.py) or [reproduction guide](annals/README.md).
+
 ## Run the review demo
 
 From the repository root, start a local web server.

@@ -1,0 +1,14 @@
+{
+  "municipal": "../two_sign/cache/municipal",
+  "kuopio": "../two_sign/cache/kuopio",
+  "tyreso": "../two_sign/cache/tyreso",
+  "transfer": "../two_sign/cache/transfer",
+  "rusko": "../two_sign/cache/rusko",
+  "later": "../two_sign/cache/later",
+  "signed": "../two_sign/zero-candidates",
+  "later_labels": "../forecast_transfer/labels",
+  "rusko_labels": "../rusko/labels",
+  "late": "../quarterly/forecast-cache/hist",
+  "quarter": "../quarterly/quarter",
+  "quarter2": "../quarterly/new-quarters"
+}
